@@ -14,10 +14,14 @@ Install Julia 1.12, then run these commands in a terminal.
 git clone https://github.com/dustinthomas/ElementViewer.jl.git
 cd ElementViewer.jl
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
-julia --project=. element_viewer.jl
+julia --project=. -m ElementViewer
 ```
 
-The desktop app uses OpenGL by default. Add `--backend=cpu` for software rendering.
+The desktop app uses OpenGL by default. For software rendering, pass `--backend=cpu` after the module name:
+
+```sh
+julia --project=. -m ElementViewer --backend=cpu
+```
 
 ## Controls
 
@@ -34,14 +38,14 @@ The phase model is educational. It uses estimated properties for some elements a
 ## Test
 
 ```sh
-julia --project=. test/runtests.jl
-julia --project=. element_viewer.jl --headless --backend=cpu --frames=5
+julia --project=. -e 'using Pkg; Pkg.test()'
+julia --project=. -m ElementViewer --headless --backend=cpu --frames=5
 ```
 
 The tests cover the element data, phase transitions, input handling and steady-state frame allocations.
 
 ## Source and license
 
-This standalone copy comes from [Strata.jl v1.2.0](https://github.com/dustinthomas/Strata.jl/tree/v1.2.0). Both targets share [the viewer source](src/element_viewer_app.jl) and fetch the pinned Strata release through Julia's package manager. The original demo remains in Strata.
+This standalone copy comes from [Strata.jl v1.2.0](https://github.com/dustinthomas/Strata.jl/tree/v1.2.0). The desktop app is the `ElementViewer` package ([src/ElementViewer.jl](src/ElementViewer.jl)), whose `@main` entry point `julia -m` runs. Both targets share [the viewer source](src/element_viewer_app.jl) and fetch the pinned Strata release through Julia's package manager. The original demo remains in Strata.
 
 Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
